@@ -56,6 +56,8 @@ Errors are a fraction of the car's width (`a1`, `a2`) or height (`b1`, `b2`), so
 ├── src/
 │   ├── evaluate.py                      Cross-validation and baseline comparison
 │   └── object_detection.py              Live YOLOv3 object detection from a webcam
+├── tests/
+│   └── test_project.py                  Automatic checks for the data, results and code
 ├── scripts/
 │   └── download_weights.sh              Downloads the YOLOv3 weights
 ├── models/                              YOLOv3 config and class names
@@ -111,6 +113,19 @@ To run live object detection from a webcam (press any key to quit):
 ```bash
 python src/object_detection.py
 ```
+
+## Tests
+
+The project includes tests that anyone can run to check that everything is set up correctly:
+
+```bash
+pip install pytest
+python -m pytest tests
+```
+
+They check that the data and images are complete, that the regression results match the table above, and that the code has no syntax errors. Car detection and OCR are not covered, because they need the YOLOv3 weights and Tesseract.
+
+The same tests run automatically on GitHub when the `dev` branch changes or a pull request into `main` is opened. New work goes to `dev` first and is merged into `main` once tested.
 
 ## Limitations
 
