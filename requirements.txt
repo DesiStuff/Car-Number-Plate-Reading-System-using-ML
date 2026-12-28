@@ -1,0 +1,11 @@
+# OpenCV 5 removed the Darknet loader that YOLOv3 needs, so stay on version 4
+opencv-python>=4.5,<5
+numpy
+pandas
+matplotlib
+pillow
+scikit-learn
+pytesseract
+notebook
+# Only needed for the neural network experiment at the end of the notebook
+tensorflow
