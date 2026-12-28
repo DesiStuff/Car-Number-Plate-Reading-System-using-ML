@@ -1,8 +1,12 @@
 # Car Number Plate Reading System using Machine Learning
 
-An MSc Data Science project that finds a car in an image, predicts where its number plate is, and reads the plate.
+A research and development project that finds a car in an image, predicts where its number plate is, and reads the plate. It was my final project for an MSc in Data Science.
+
+## Research background
 
 Most Automatic Number Plate Recognition (ANPR) systems detect the plate directly. This project tries a different approach: detect the **car** first, then use **linear regression** to predict the plate's position from the car's bounding box.
+
+The question behind it: **can a number plate be located from the position and size of the car alone, without training a dedicated plate detector?**
 
 ## How it works
 
@@ -51,8 +55,8 @@ The models were trained on 32 images and tested on 8. Errors are a fraction of t
 **1. Clone the repository and install the Python packages**
 
 ```bash
-git clone https://github.com/DesiStuff/Car-Number-Plate-Reading-System-using-ML.git
-cd Car-Number-Plate-Reading-System-using-ML
+git clone https://github.com/DesiStuff/number-plate-recognition.git
+cd number-plate-recognition
 python3 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
