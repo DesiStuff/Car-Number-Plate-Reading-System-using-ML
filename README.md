@@ -8,6 +8,8 @@ Most Automatic Number Plate Recognition (ANPR) systems detect the plate directly
 
 The question behind it: **can a number plate be located from the position and size of the car alone, without training a dedicated plate detector?**
 
+I designed and built the full pipeline as a proof of concept. I marked the number plate positions in the images by hand, used YOLOv3 to detect the cars, then trained the models that link the two and added OCR to read the plate text.
+
 ## How it works
 
 1. **Detect the car** with a pre-trained YOLOv3 model, run through OpenCV.
@@ -22,7 +24,11 @@ OCR output for this example: `HR26CE1485`
 
 ## Results
 
-The models were trained on 32 images and tested on 8. Errors are a fraction of the car's width (`a1`, `a2`) or height (`b1`, `b2`), so 0.07 means 7%.
+The complete pipeline works from start to finish: in the example above it detects the car, locates the plate and reads it correctly.
+
+The original experiment used 40 annotated images, 32 for training and 8 for testing. On the test images, each predicted plate edge was within about 7% of the car's size on average, and the left edge within 5.5%.
+
+Errors are a fraction of the car's width (`a1`, `a2`) or height (`b1`, `b2`), so 0.07 means 7%.
 
 | Plate coordinate | RMSE |
 | --- | --- |
@@ -31,12 +37,24 @@ The models were trained on 32 images and tested on 8. Errors are a fraction of t
 | `a2` (right) | 0.027 |
 | `b2` (bottom) | 0.104 |
 
+### What I learned
+
+- The car's position gives a good first estimate of where the plate is, but small errors matter because a plate is small compared with the car.
+- A later check with cross-validation (`src/evaluate.py`) found that always predicting the average plate position does about as well on this dataset. The car's bounding box alone does not carry enough information to pinpoint the plate.
+
+### Next steps
+
+- Train on a larger and more varied set of images.
+- Use the image itself as well as the car's position, for example by fine-tuning a detector on number plates.
+- Measure how many plates are read correctly from start to finish.
+
 ## Project structure
 
 ```
 ├── notebooks/
 │   └── number_plate_recognition.ipynb   Main project: detection, training, evaluation, OCR
 ├── src/
+│   ├── evaluate.py                      Cross-validation and baseline comparison
 │   └── object_detection.py              Live YOLOv3 object detection from a webcam
 ├── scripts/
 │   └── download_weights.sh              Downloads the YOLOv3 weights
@@ -96,7 +114,8 @@ python src/object_detection.py
 
 ## Limitations
 
-- The dataset is small: 40 annotated images, 6 of which are included here.
+- This repository contains a sample of the images: 6 of the 40 used in the experiment, plus 6 more for testing and 3 sample photos. The annotations for all 40 are included, so the regression results can be reproduced in full.
+- 40 images is a small dataset, so the results show whether the idea works in principle rather than how it would perform in real use.
 - The regression only sees the car's bounding box, so it works best on cars viewed from the front or back.
 - OCR accuracy depends on how well the plate region is predicted and on image quality.
 
